@@ -1,0 +1,33 @@
+name: selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: verify_mermaid --selftest
+        run: python skills/er-diagram-assistant/scripts/verify_mermaid.py --selftest
+
+      - name: sanitize_hints --selftest
+        run: python skills/er-diagram-assistant/scripts/sanitize_hints.py --selftest
+
+      - name: render_drawio --check
+        # 返回 2 = 本机无渲染途径（预期行为，技能会自动降级为纯文本骨架）
+        run: python skills/er-diagram-assistant/scripts/render_drawio.py --check; test $? -ne 1
+        shell: bash

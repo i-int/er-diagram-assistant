@@ -1,0 +1,20 @@
+# 运行时中间产物
+.temp/
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 生成物（示例导出，不纳入版本库）
+*.drawio.png
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
