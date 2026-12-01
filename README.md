@@ -1,3 +1,5 @@
+[![selftest](https://github.com/i-int/er-diagram-assistant/actions/workflows/selftest.yml/badge.svg)](https://github.com/i-int/er-diagram-assistant/actions/workflows/selftest.yml)
+
 # E-R 图生成助手（er-diagram-assistant）
 
 一个给 AI Agent 用的 **Skill**：输入一段自然语言业务场景，输出概念模型 E-R 图四件套——实体表、联系表、图源文件（+PNG 预览）、假设与待确认清单。
